@@ -23,9 +23,9 @@ CSS = """<style>
 @keyframes g4{0%,74%{opacity:0}77%,97%{opacity:1}100%{opacity:0}}
 @keyframes t1{0%{max-width:0;border-right:2px solid #38bdf8}22%{max-width:100%;border-right:2px solid #38bdf8}25%,100%{max-width:100%;border-right-color:transparent}}
 @keyframes t2{0%,24%{max-width:0;opacity:0}25%{max-width:0;opacity:1;border-right:2px solid #38bdf8}48%{max-width:100%;opacity:1;border-right:2px solid #38bdf8}51%,100%{max-width:100%;opacity:1;border-right-color:transparent}}
-@keyframes t3{0%,50%{max-width:0;opacity:0}51%{max-width:0;opacity:1;border-right:2px solid #fbbf24}73%{max-width:100%;opacity:1;border-right:2px solid #fbbf24}76%,100%{max-width:100%;border-right-color:transparent}}
+@keyframes t3{0%,50%{max-width:0;opacity:0}51%{max-width:0;opacity:1;border-right:2px solid #38bdf8}73%{max-width:100%;opacity:1;border-right:2px solid #38bdf8}76%,100%{max-width:100%;opacity:1;border-right-color:transparent}}
 @keyframes t4{0%,75%{max-width:0;opacity:0}76%{max-width:0;opacity:1;border-right:2px solid #c084fc}95%{max-width:100%;opacity:1;border-right:2px solid #c084fc}98%,100%{max-width:100%;border-right-color:transparent}}
-@keyframes shuttle{0%,100%{transform:translateX(0)}50%{transform:translateX(14%)}}
+@keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .frame{padding:2px;border-radius:18px;background:linear-gradient(135deg,#38bdf8,#34d399,#c084fc);margin-bottom:14px}
 .inner{background:#0b1324;border-radius:16px;padding:14px 16px}
 .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(148,163,184,.16)}
@@ -39,12 +39,12 @@ CSS = """<style>
 .name-creative{font-family:"Cinzel","Cormorant Garamond",serif;font-size:15px;font-weight:800;letter-spacing:1.6px;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.28)}
 .s1{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t1 10s steps(22,end) infinite}
 .s2{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t2 10s steps(18,end) infinite}
-.s3{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:3px;color:#fde68a;animation:t3 10s steps(32,end) infinite}
+.s3{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t3 10s steps(32,end) infinite}
 .s4{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:3px;color:#e9d5ff;animation:t4 10s steps(44,end) infinite}
 .track{overflow:hidden;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:6px 10px}
-.move{display:inline-block;white-space:nowrap;font-size:12px;font-weight:800;animation:shuttle 5.5s ease-in-out infinite}
+.move{display:inline-block;white-space:nowrap;font-size:12px;font-weight:800;animation:marquee 10s linear infinite}
 .pill{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.4);padding:1px 8px;border-radius:999px;margin:0 4px}
-.frpill{background:rgba(52,211,153,.2);border:1px solid rgba(110,231,183,.4);color:#a7f3d0;padding:1px 8px;border-radius:999px}
+.frpill{background:rgba(52,211,153,.2);border:1px solid rgba(110,231,183,.4);color:#a7f3d0;padding:1px 8px;border-radius:999px;margin-left:4px}
 [data-testid="stFileUploader"] label,[data-testid="stFileUploader"] small{color:#e2e8f0!important}
 [data-testid="stFileUploader"] section{background:#0f1b33!important;border:1.5px dashed rgba(56,189,248,.65)!important;border-radius:14px!important}
 [data-testid="stFileUploader"] section *{color:#e2e8f0!important}
@@ -61,7 +61,7 @@ BANNER = (
     '<div class="lbl">RÉALISÉ PAR :</div>'
     '<div class="line"><span class="s1 name-creative">ISFAOUI NOUREDDINE</span></div>'
     '<div class="line"><span class="s2 name-creative">LAHMAMI MARYEM</span></div>'
-    '<div class="line" style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.2)"><span class="s3">Encadré Par : Prof Benbrahime</span></div>'
+    '<div class="line" style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.2)"><span class="s3 name-creative">Prof Benbrahime</span></div>'
     '<div class="line"><span class="s4">Master Data Science et Actuariat - FEG SETTAT</span></div>'
     '</div><div class="track"><div class="move">Projet : <span class="pill">Credit Scoring</span><span class="frpill">Prédiction du remboursement des crédits</span></div></div>'
     '</div></div>'
