@@ -35,16 +35,16 @@ CSS = """<style>
 .ga{color:#6ee7b7;background:rgba(52,211,153,.18);animation:g1 10s infinite}.gm{color:#7dd3fc;background:rgba(56,189,248,.18);animation:g2 10s infinite}.gf{color:#fde68a;background:rgba(251,191,36,.18);animation:g3 10s infinite}.ge{color:#e9d5ff;background:rgba(192,132,252,.18);animation:g4 10s infinite}
 .info{background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.15);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;font-weight:700}
 .lbl{font-size:11px;color:#94a3b8;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.encadre-lbl{font-size:11px;color:#94a3b8;font-weight:800;letter-spacing:1px;margin-top:8px;margin-bottom:6px;padding-top:8px;border-top:1px dashed rgba(148,163,184,.2)}
 .line{margin-bottom:7px;min-height:22px}
 .name-creative{font-family:"Cinzel","Cormorant Garamond",serif;font-size:15px;font-weight:800;letter-spacing:1.6px;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.28)}
 .s1{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t1 10s steps(22,end) infinite}
 .s2{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t2 10s steps(18,end) infinite}
-.s3{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t3 10s steps(32,end) infinite}
+.s3{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t3 10s steps(22,end) infinite}
 .s4{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:3px;color:#e9d5ff;animation:t4 10s steps(44,end) infinite}
 .track{overflow:hidden;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:6px 10px}
 .move{display:inline-block;white-space:nowrap;font-size:12px;font-weight:800;animation:marquee 10s linear infinite}
-.pill{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.4);padding:1px 8px;border-radius:999px;margin:0 4px}
-.frpill{background:rgba(52,211,153,.2);border:1px solid rgba(110,231,183,.4);color:#a7f3d0;padding:1px 8px;border-radius:999px;margin-left:4px}
+.frpill{background:rgba(52,211,153,.2);border:1px solid rgba(110,231,183,.4);color:#a7f3d0;padding:1px 10px;border-radius:999px;margin-left:4px}
 [data-testid="stFileUploader"] label,[data-testid="stFileUploader"] small{color:#e2e8f0!important}
 [data-testid="stFileUploader"] section{background:#0f1b33!important;border:1.5px dashed rgba(56,189,248,.65)!important;border-radius:14px!important}
 [data-testid="stFileUploader"] section *{color:#e2e8f0!important}
@@ -61,9 +61,10 @@ BANNER = (
     '<div class="lbl">RÉALISÉ PAR :</div>'
     '<div class="line"><span class="s1 name-creative">ISFAOUI NOUREDDINE</span></div>'
     '<div class="line"><span class="s2 name-creative">LAHMAMI MARYEM</span></div>'
-    '<div class="line" style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.2)"><span class="s3 name-creative">Prof Benbrahime</span></div>'
+    '<div class="encadre-lbl">ENCADRÉ PAR :</div>'
+    '<div class="line"><span class="s3 name-creative">Prof : Benbrahime</span></div>'
     '<div class="line"><span class="s4">Master Data Science et Actuariat - FEG SETTAT</span></div>'
-    '</div><div class="track"><div class="move">Projet : <span class="pill">Credit Scoring</span><span class="frpill">Prédiction du remboursement des crédits</span></div></div>'
+    '</div><div class="track"><div class="move">Projet : <span class="frpill">Prédiction du remboursement des crédits</span></div></div>'
     '</div></div>'
 )
 
