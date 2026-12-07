@@ -21,10 +21,16 @@ CSS = """<style>
 @keyframes g2{0%,24%{opacity:0}27%,47%{opacity:1}50%,100%{opacity:0}}
 @keyframes g3{0%,49%{opacity:0}52%,72%{opacity:1}75%,100%{opacity:0}}
 @keyframes g4{0%,74%{opacity:0}77%,97%{opacity:1}100%{opacity:0}}
-@keyframes t1{0%{max-width:0;border-right:2px solid #38bdf8}22%{max-width:100%;border-right:2px solid #38bdf8}25%,100%{max-width:100%;border-right-color:transparent}}
-@keyframes t2{0%,24%{max-width:0;opacity:0}25%{max-width:0;opacity:1;border-right:2px solid #38bdf8}48%{max-width:100%;opacity:1;border-right:2px solid #38bdf8}51%,100%{max-width:100%;opacity:1;border-right-color:transparent}}
-@keyframes t3{0%,50%{max-width:0;opacity:0}51%{max-width:0;opacity:1;border-right:2px solid #38bdf8}73%{max-width:100%;opacity:1;border-right:2px solid #38bdf8}76%,100%{max-width:100%;opacity:1;border-right-color:transparent}}
-@keyframes t4{0%,75%{max-width:0;opacity:0}76%{max-width:0;opacity:1;border-right:2px solid #c084fc}95%{max-width:100%;opacity:1;border-right:2px solid #c084fc}98%,100%{max-width:100%;border-right-color:transparent}}
+@keyframes typingOnce{
+  0%{max-width:0;opacity:1;border-right:2px solid #38bdf8}
+  95%{max-width:100%;opacity:1;border-right:2px solid #38bdf8}
+  100%{max-width:100%;opacity:1;border-right-color:transparent}
+}
+@keyframes typingOncePurple{
+  0%{max-width:0;opacity:1;border-right:2px solid #c084fc}
+  95%{max-width:100%;opacity:1;border-right:2px solid #c084fc}
+  100%{max-width:100%;opacity:1;border-right-color:transparent}
+}
 @keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .frame{padding:2px;border-radius:18px;background:linear-gradient(135deg,#38bdf8,#34d399,#c084fc);margin-bottom:14px}
 .inner{background:#0b1324;border-radius:16px;padding:14px 16px}
@@ -38,10 +44,11 @@ CSS = """<style>
 .encadre-lbl{font-size:11px;color:#94a3b8;font-weight:800;letter-spacing:1px;margin-top:8px;margin-bottom:6px;padding-top:8px;border-top:1px dashed rgba(148,163,184,.2)}
 .line{margin-bottom:7px;min-height:22px}
 .name-creative{font-family:"Cinzel","Cormorant Garamond",serif;font-size:15px;font-weight:800;letter-spacing:1.6px;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.28)}
-.s1{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t1 10s steps(22,end) infinite}
-.s2{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t2 10s steps(18,end) infinite}
-.s3{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:4px;animation:t3 10s steps(22,end) infinite}
-.s4{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;padding-right:3px;color:#e9d5ff;animation:t4 10s steps(44,end) infinite}
+.s1,.s2,.s3,.s4{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;opacity:0;padding-right:4px;animation-fill-mode:forwards;animation-timing-function:steps(30,end)}
+.s1{animation-name:typingOnce;animation-duration:1.4s;animation-delay:0.2s}
+.s2{animation-name:typingOnce;animation-duration:1.3s;animation-delay:1.7s}
+.s3{animation-name:typingOnce;animation-duration:1.3s;animation-delay:3.1s}
+.s4{animation-name:typingOncePurple;animation-duration:1.8s;animation-delay:4.5s;color:#e9d5ff}
 .track{overflow:hidden;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:6px 10px}
 .move{display:inline-block;white-space:nowrap;font-size:12px;font-weight:800;animation:marquee 10s linear infinite}
 .frpill{background:rgba(52,211,153,.2);border:1px solid rgba(110,231,183,.4);color:#a7f3d0;padding:1px 10px;border-radius:999px;margin-left:4px}
@@ -242,7 +249,7 @@ if up is not None:
     else:
         view_df = df_out
 
-    st.dataframe(view_df, width="stretch")
+    st.dataframe(view_df, use_container_width=True)
     st.download_button(
         "تحميل النتائج المحددة CSV / Télécharger CSV (sélection)",
         view_df.to_csv(index=False).encode("utf-8-sig"),
